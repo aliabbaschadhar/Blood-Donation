@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation</title>
+    <link rel="stylesheet" href="style2.css"><!--link for external css-->
+    <!--link for icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!--link for bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!--Topbar for admin dashboard-->
+    <div class="header-top">
+        <div class="container">
+            <div class="col-det">
+
+
+                <!--LEFT SIDE -->
+                <div class="left">
+                    <ul class="ulleft">
+                        <li>
+                            <a href="#"><i class="fa fa-home"></i> Home
+                                <span>|</span></a>
+                        </li>
+
+
+                        <li>
+                            <a href="update_profile.html"><i class="fa fa-user-edit"></i> Update Profile</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="right">
+                    <ul class="ulright">
+                        <li>
+                            <a href="change_password.html"><i class="fas fa-key"></i> Change Password</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!--slidebar and form-->
+
+    <section id="process" class="page-section" class="blood-care">
+        <div class="container mt-4">
+            <div class="row">
+                <!-- SIDEBAR (placeholder) -->
+                <div class="col-md-3">
+                    <iframe src="admin_sidebar.html" style="width:100%; height:100vh; border:none;"></iframe>
+                </div>
+                <!--recipient Form-->
+                <div id="add_recepient" class="col-md-9 page"  style="display:none;">
+                    <div class="p-4 mb-4"
+                        style="background-color:#f8f9fa; border-radius:12px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+
+                        <h4 class="text-center mb-4">Register Recipient</h4>
+
+                        <form enctype="multipart/form-data">
+                            <div class="row g-4">
+
+                                <!-- Basic Information -->
+                                <div class="col-12">
+                                    <div class="card mb-4">
+                                        <div class="card-header bg-danger text-white">
+                                            <h5>Basic Information</h5>
+                                        </div>
+
+                                        <div class="card-body">
+                                            <div class="row">
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Full Name *</label>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="Enter full name" required>
+                                                </div>
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Guardian Name</label>
+                                                    <input type="text" class="form-control" placeholder="Guardian name">
+                                                </div>
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>CNIC *</label>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="12345-1234567-1" required>
+                                                </div>
+
+                                                <div class="col-md-2 mb-2">
+                                                    <label>DOB *</label>
+                                                    <input type="date" id="dob" class="form-control" required>
+                                                </div>
+
+                                                <div class="col-md-2 mb-2">
+                                                    <label>Age *</label>
+                                                    <input type="number" id="age" class="form-control" readonly>
+                                                </div>
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Gender *</label>
+                                                    <select class="form-control" required>
+                                                        <option value="">Select</option>
+                                                        <option>Male</option>
+                                                        <option>Female</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Profile Picture</label>
+                                                    <input type="file" class="form-control">
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Contact & Medical -->
+                                <div class="col-12">
+                                    <div class="card mb-4">
+                                        <div class="card-header bg-danger text-white">
+                                            <h5>Contact & Medical</h5>
+                                        </div>
+
+                                        <div class="card-body">
+                                            <div class="row">
+
+                                                <div class="col-md-3 mb-2">
+                                                    <label>Phone *</label>
+                                                    <input type="text" class="form-control" placeholder="03XXXXXXXXX"
+                                                        required>
+                                                </div>
+
+                                                <div class="col-md-3 mb-2">
+                                                    <label>Alt Phone</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+
+                                                <div class="col-md-3 mb-2">
+                                                    <label>Email</label>
+                                                    <input type="email" class="form-control">
+                                                </div>
+
+                                                <div class="col-md-3 mb-2">
+                                                    <label>City</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Area</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+
+                                                <div class="col-md-8 mb-2">
+                                                    <label>Address</label>
+                                                    <textarea class="form-control" rows="2"></textarea>
+                                                </div>
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Blood Group</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Blood Units</label>
+                                                    <input type="number" class="form-control">
+                                                </div>
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Required Date</label>
+                                                    <input type="date" class="form-control">
+                                                </div>
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Emergency</label>
+                                                    <select class="form-control">
+                                                        <option>Select</option>
+                                                        <option>Normal</option>
+                                                        <option>Urgent</option>
+                                                        <option>Critical</option>
+                                                    </select>
+                                                </div>
+
+                                                <!-- Static Hospital -->
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Hospital</label>
+                                                    <select class="form-control">
+                                                        <option>Select Hospital</option>
+                                                        <option>City Hospital</option>
+                                                        <option>Al-Shifa Hospital</option>
+                                                        <option>Care Medical Center</option>
+                                                    </select>
+                                                </div>
+
+                                                <!-- Static Doctor -->
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Doctor</label>
+                                                    <select class="form-control">
+                                                        <option>Select Doctor</option>
+                                                        <option>Dr. Ahmed</option>
+                                                        <option>Dr. Ali</option>
+                                                        <option>Dr. Sara</option>
+                                                    </select>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card mb-4">
+
+                                        <div class="card-header bg-danger text-white">
+                                            <h5>Optional Account Setup</h5>
+                                        </div>
+
+                                        <div class="card-body">
+                                            <div class="row">
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Username</label>
+                                                    <input type="text" class="form-control" placeholder="Username">
+                                                </div>
+
+                                                <div class="col-md-4 mb-2">
+                                                    <label>Password</label>
+                                                    <input type="password" class="form-control"
+                                                        placeholder="Enter password">
+                                                </div>
+
+                                                <div class="col-md-4 mb-3">
+                                                    <label>Confirm Password</label>
+                                                    <input type="password" class="form-control"
+                                                        placeholder="Re-enter password">
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-12 text-center">
+                                    <button class="btn btn-danger px-4">Register Recipient</button>
+                                </div>
+
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!--Html for footer-->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- Quick Links -->
+                <div class="col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Login</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-md-6">
+                    <h5>Contact</h5>
+
+                    <p><i class="fa-solid fa-location-dot"></i> Hafizabad, Pakistan</p>
+
+                    <p><i class="fa-solid fa-phone"></i> 03001234567</p>
+
+                    <p><i class="fa-solid fa-envelope"></i> info@gmail.com</p>
+
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <!--html for subfooter-->
+    <div class="sub-footer text-center">
+        <p>Developed BY Four Team | All Rights Reserved</p>
+    </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

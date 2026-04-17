@@ -1,0 +1,237 @@
+/* ===== BODY ===== */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+}
+
+/* ===== TOP HEADER ===== */
+.header-top {
+    background: rgb(213, 48, 48);
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.col-det {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ulleft, .ulright {
+    list-style: none;
+    padding: 0px;
+    margin: 0;
+    display: flex;
+}
+
+.ulleft li, .ulright li {
+    margin-right: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.ulleft li a, .ulright li a {
+    text-decoration: none;
+    color: white;
+}
+
+iframe {
+    background: #e11b22;
+    border-radius: 10px;
+}
+
+/* ===== DASHBOARD CARDS ===== */
+.card-box {
+    margin-top: 50px;
+    padding: 25px;
+    border-radius: 15px;
+    color: black;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card-box i {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.card-box h5 {
+    margin: 10px 0;
+}
+
+.card-box h2 {
+    font-weight: bold;
+}
+
+
+.red {
+    background: #fff;
+    border-top: 4px solid #8e1b1b;
+}
+
+
+.blue {
+    background: #fff;
+    border-top: 4px solid #8e1b1b;
+}
+
+
+.green {
+    background: #fff;
+    border-top: 4px solid #8e1b1b;
+}
+
+
+.orange {
+    background: #fff;
+    border-top: 4px solid #8e1b1b;
+}
+
+
+.purple {
+    background: #fff;
+    border-top: 4px solid #8e1b1b;
+}
+
+/* ICON COLORS */
+.red i,
+.blue i,
+.green i,
+.orange i,
+.purple i {
+    color: #e74c3c;
+}
+
+
+.card-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.15);
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    background:rgb(215, 48, 48);
+    border-radius: 10px;
+    padding: 20px 0;
+    margin-top:50px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin: 5px 0;
+}
+
+/* links */
+.sidebar ul li a {
+    display: block;
+    color: black;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* hover effect */
+.sidebar ul li a:hover {
+    background: #8e1b1b;
+    padding-left: 25px;
+}
+
+/* active item */
+.sidebar ul li.active a {
+    background: #8e1b1b;
+    color: black;
+    font-weight: bold;
+}
+
+/* icons spacing */
+.sidebar ul li a i {
+    margin-right: 10px;
+}
+/*css for footer*/
+.footer {
+  background: rgb(213, 48, 48);
+  color: white;
+  padding: 40px 0;
+}
+
+.footer h5 {
+  margin-bottom: 15px;
+  margin-left: 70px;
+}
+
+.footer p,
+.footer a {
+  margin-left: 70px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.sub-footer {
+  background: rgb(195, 26, 26);
+  color: white;
+  padding: 10px 0;
+  font-size: 15px;
+}
+
+           /*CSS for change Password*/ 
+
+/* Password Card */
+.password-card{
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+
+.password-header{
+    font-size: 28px;
+    font-weight: bold;
+    color: rgb(213, 48, 48);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-label{
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.form-control{
+    height: 45px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 10px;
+    transition: 0.3s;
+}
+.form-control:focus{
+    border-color: rgb(213, 48, 48);
+    box-shadow: 0 0 5px rgba(25,135,84,0.3);
+    outline: none;
+}
+
+.btn-success{
+    background: rgb(213, 48, 48);
+    border: none;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-success:hover{
+    background: rgb(213, 48, 48);
+}
+

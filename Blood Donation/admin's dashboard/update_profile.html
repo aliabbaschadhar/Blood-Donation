@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation</title>
+    <link rel="stylesheet" href="style2.css"><!--link for external css-->
+    <!--link for icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!--link for bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+
+    <!--Topbar for admin dashboard-->
+    <div class="header-top">
+        <div class="container">
+            <div class="col-det">
+
+                <!-- LEFT SIDE -->
+                <div class="left">
+                    <ul class="ulleft">
+                        <li>
+                            <a href="#"><i class="fa fa-home"></i> Home
+                                <span>|</span></a>
+                        </li>
+
+
+                        <li>
+                            <a href="update_profile.html"><i class="fa fa-user-edit"></i> Update Profile</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="right">
+                    <ul class="ulright">
+                        <li>
+                            <a href="change_password.html"><i class="fas fa-key"></i> Change Password</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <section id="manage_hospital" class="page-section" class="blood-care">
+        <div class="container mt-4">
+            <div class="row">
+                <!-- SIDEBAR (placeholder) -->
+                <div class="col-md-3">
+                    <iframe src="admin_sidebar.html" style="width:100%; height:100vh; border:none;"></iframe>
+                </div>
+
+
+
+
+                <!--Manage Recepient-->
+                <div id="update_profile" class="col-md-9 col-sm-12 page" >
+
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+                        <!-- Gradient Header -->
+                        <div class="text-center text-white p-4"
+                            style="background: linear-gradient(135deg, #FF416C, #FF4B2B);">
+
+                            <div class="rounded-circle bg-white text-danger d-flex align-items-center justify-content-center mx-auto"
+                                style="width:40px; height:40px; font-size:32px; font-weight:bold;">
+                                H
+                            </div>
+
+                            <h4 class="mt-3 mb-1 fw-bold">Hareem Tahir</h4>
+                            <small class="text-white-50">hareem@gmail.com</small>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <!-- Success Alert -->
+                            <div class="alert alert-success text-center rounded-3">
+                                Profile updated successfully!
+                            </div>
+
+                            <form>
+
+                                <!-- Role -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Role</label>
+                                    <select class="form-select form-select-lg rounded-3 border-0 shadow-sm">
+                                        <option selected>Admin</option>
+                                        <option>Donor</option>
+                                        <option>Hospital</option>
+                                        <option>Patient</option>
+                                    </select>
+                                </div>
+
+                                <!-- Username -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Full Name</label>
+                                    <input type="text" class="form-control rounded-3 border-0 shadow-sm py-2 px-3"
+                                        value="Hareem Tahir" required>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Email Address</label>
+                                    <input type="email" class="form-control rounded-3 border-0 shadow-sm py-2 px-3"
+                                        value="hareem@gmail.com" required>
+                                </div>
+
+                                <!-- Password -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Password</label>
+                                    <input type="password" class="form-control rounded-3 border-0 shadow-sm py-2 px-3"
+                                        value="********" >
+                                    <small class="text-muted">Password is secured and cannot be viewed.</small>
+                                </div>
+
+                                <!-- Update Button -->
+                                <div class="d-grid mt-4">
+                                    <button type="submit" class="btn rounded-3 py-2 fw-bold text-white"
+                                        style="background: linear-gradient(135deg, #FF416C, #FF4B2B); transition: 0.3s;">
+                                        Update Profile
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!--Html for footer-->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- Quick Links -->
+                <div class="col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Login</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-md-6">
+                    <h5>Contact</h5>
+
+                    <p><i class="fa-solid fa-location-dot"></i> Hafizabad, Pakistan</p>
+
+                    <p><i class="fa-solid fa-phone"></i> 03001234567</p>
+
+                    <p><i class="fa-solid fa-envelope"></i> info@gmail.com</p>
+
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <!--html for subfooter-->
+    <div class="sub-footer text-center">
+        <p>Developed BY Four Team | All Rights Reserved</p>
+    </div>
+<script src="script.js"></script>
+</body>
+
+</html>

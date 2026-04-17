@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation </title>
+    <link rel="stylesheet" href="style2.css"><!--link for external css-->
+    <!--link for icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!--link for bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!--Topbar for admin dashboard-->
+    <div class="header-top">
+        <div class="container">
+            <div class="col-det">
+
+                <!-- LEFT SIDE -->
+                <div class="left">
+                    <ul class="ulleft">
+                        <li>
+                            <a href="#"><i class="fa fa-home"></i> Home
+                                <span>|</span></a>
+                        </li>
+
+
+                        <li>
+                            <a href="update_profile.html"><i class="fa fa-user-edit"></i> Update Profile</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="right">
+                    <ul class="ulright">
+                        <li>
+                            <a href="change_password.html"><i class="fas fa-key"></i> Change Password</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!--Main dashboard-->
+    <section id="process" class="donation-care">
+        <div class="container">
+            <div class="row">
+
+                <!-- SIDEBAR (placeholder) -->
+                <div class="col-md-3">
+                    <iframe src="admin_sidebar.html" style="width:100%; height:100vh; border:none;"></iframe>
+                </div>
+
+                <!-- messege -->
+                <div id="message" class="col-md-9 col-sm-12 page"  style="display:none;">
+
+                    <h3 class="text-center">Manage Messages</h3>
+
+                    <!-- Success message -->
+                    <h5 class="text-center text-success">Success message here</h5>
+
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Message</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <!-- SAMPLE ROW -->
+                                <tr>
+                                    <td>1</td>
+                                    <td>John Doe</td>
+                                    <td>john@example.com</td>
+                                    <td>03001234567</td>
+                                    <td>This is a sample message</td>
+                                    <td>
+                                        <button class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Are you sure you want to delete?')">
+                                            Delete
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Duplicate this row for more data -->
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!--Html for footer-->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- Quick Links -->
+                <div class="col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Login</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-md-6">
+                    <h5>Contact</h5>
+
+                    <p><i class="fa-solid fa-location-dot"></i> Hafizabad, Pakistan</p>
+
+                    <p><i class="fa-solid fa-phone"></i> 03001234567</p>
+
+                    <p><i class="fa-solid fa-envelope"></i> info@gmail.com</p>
+
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <!--html for subfooter-->
+    <div class="sub-footer text-center">
+        <p>Developed BY Four Team | All Rights Reserved</p>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
