@@ -18,7 +18,7 @@
         <!--Html For Topbar-->
         <div class="topbar">
             <div class="topbar_left">
-                <a href="#">
+                <a href="mailto:hareemtahir55@gmail.com">
                     <i class="fa-solid fa-envelope"></i>
                     hareemtahir55@gmail.com
                 </a>
@@ -31,7 +31,7 @@
 
             <div class="topbar_right">
                 <a href="register.html" class="btn">Register</a>
-                <a href="Login.html" class="btn">Login</a>
+                <a href="login.html" class="btn">Login</a>
             </div>
         </div>
         <!--Html For navbar-->
@@ -60,7 +60,7 @@
 
             <!-- Role Selection -->
             <label>Select Account Type</label>
-            <select id="roleSelect" onchange="showForm()">
+            <select id="roleSelect" aria-label="Select account type">
                 <option value="">-- Choose Role --</option>
                 <option value="donor">Register as Donor</option>
                 <option value="hospital">Register as Hospital</option>
@@ -79,41 +79,41 @@
             <!-- PERSONAL -->
             <h4>Personal Info</h4>
 
-            <input type="text" placeholder="Full Name" pattern="[A-Za-z ]{3,30}" maxlength="30" required>
+            <input type="text" aria-label="Full name" placeholder="Full Name" pattern="[A-Za-z ]{3,30}" maxlength="30" required>
 
-            <input type="text" placeholder="Father Name" pattern="[A-Za-z ]{3,30}" maxlength="30">
+            <input type="text" aria-label="Father name" placeholder="Father Name" pattern="[A-Za-z ]{3,30}" maxlength="30">
 
-            <input type="text" placeholder="CNIC 12345-1234567-1" pattern="[0-9]{5}-[0-9]{7}-[0-9]{1}" required>
+            <input type="text" aria-label="CNIC" placeholder="CNIC 12345-1234567-1" pattern="[0-9]{5}-[0-9]{7}-[0-9]{1}" required>
 
-            <input type="date" id="dob" required>
+            <input type="date" id="dob" aria-label="Date of birth" required>
 
-            <input type="number" id="age" placeholder="Age" readonly>
+            <input type="number" id="age" aria-label="Age" placeholder="Age" readonly>
 
-            <select required>
+            <select aria-label="Gender" required>
                 <option value="">Gender</option>
                 <option>Male</option>
                 <option>Female</option>
             </select>
 
-            <input type="file" accept="image/*">
+            <input type="file" aria-label="Profile picture" accept="image/*">
 
             <!-- CONTACT -->
             <h4>Contact Info</h4>
 
-            <input type="tel" placeholder="03XXXXXXXXX" pattern="03[0-9]{9}" maxlength="11" required>
+            <input type="tel" aria-label="Phone number" placeholder="03XXXXXXXXX" pattern="03[0-9]{9}" maxlength="11" required>
 
-            <input type="email" placeholder="Email">
+            <input type="email" aria-label="Email" placeholder="Email">
 
-            <input type="text" placeholder="City" pattern="[A-Za-z ]{3,30}" maxlength="30">
+            <input type="text" aria-label="City" placeholder="City" pattern="[A-Za-z ]{3,30}" maxlength="30">
 
-            <input type="text" placeholder="Area" pattern="[A-Za-z ]{3,30}" maxlength="30">
+            <input type="text" aria-label="Area" placeholder="Area" pattern="[A-Za-z ]{3,30}" maxlength="30">
 
-            <textarea placeholder="Address" maxlength="150"></textarea>
+            <textarea aria-label="Address" placeholder="Address" maxlength="150"></textarea>
 
             <!-- MEDICAL -->
             <h4>Medical Info</h4>
 
-            <select required>
+            <select aria-label="Blood group" required>
                 <option value="">Blood Group</option>
                 <option>A+</option>
                 <option>A-</option>
@@ -125,13 +125,13 @@
                 <option>AB-</option>
             </select>
 
-            <input type="number" placeholder="Weight (20-200)" min="20" max="200">
+            <input type="number" aria-label="Weight" placeholder="Weight (20-200)" min="20" max="200">
 
-            <input type="date">
+            <input type="date" aria-label="Last donation date">
 
             <!-- DISEASE SEARCH -->
             <label>Select Disease</label>
-            <input list="diseaseList" placeholder="Search disease...">
+            <input list="diseaseList" aria-label="Disease" placeholder="Search disease...">
             <datalist id="diseaseList">
                 <option value="None">
                 <option value="Diabetes">
@@ -143,19 +143,19 @@
                 <option value="Kidney Disease">
             </datalist>
 
-            <select>
+            <select aria-label="Smoker status">
                 <option>Smoker?</option>
                 <option>Yes</option>
                 <option>No</option>
             </select>
 
-            <select>
+            <select aria-label="Medication status">
                 <option>Medication?</option>
                 <option>Yes</option>
                 <option>No</option>
             </select>
 
-            <select>
+            <select aria-label="Emergency availability">
                 <option>Emergency Available?</option>
                 <option>Yes</option>
                 <option>No</option>
@@ -164,11 +164,11 @@
             <!-- ACCOUNT -->
             <h4>Account</h4>
 
-            <input type="text" placeholder="Username" pattern="[A-Za-z0-9_]{4,20}">
+            <input type="text" aria-label="Username" placeholder="Username" pattern="[A-Za-z0-9_]{4,20}">
 
-            <input type="password" placeholder="Password" minlength="6">
+            <input type="password" aria-label="Password" placeholder="Password" minlength="6">
 
-            <input type="password" placeholder="Confirm Password" minlength="6">
+            <input type="password" aria-label="Confirm password" placeholder="Confirm Password" minlength="6">
 
             <button type="submit">Register Donor</button>
 
@@ -186,22 +186,22 @@
             <!-- BASIC -->
             <h4>Basic Info</h4>
 
-            <input type="text" placeholder="Hospital Name" pattern="[A-Za-z ]{3,30}" maxlength="30" required>
+            <input type="text" aria-label="Hospital name" placeholder="Hospital Name" pattern="[A-Za-z ]{3,30}" maxlength="30" required>
 
-            <input type="email" placeholder="Email">
+            <input type="email" aria-label="Email" placeholder="Email">
 
-            <input type="tel" placeholder="03XXXXXXXXX" pattern="03[0-9]{9}" maxlength="11" required>
+            <input type="tel" aria-label="Phone number" placeholder="03XXXXXXXXX" pattern="03[0-9]{9}" maxlength="11" required>
 
 
-            <input type="tel" placeholder="Alternate Phone" pattern="03[0-9]{9}" maxlength="11">
+            <input type="tel" aria-label="Alternate phone" placeholder="Alternate Phone" pattern="03[0-9]{9}" maxlength="11">
 
-            <select required>
+            <select aria-label="Blood bank availability" required>
                 <option value="">Blood Bank Available?</option>
                 <option>Yes</option>
                 <option>No</option>
             </select>
 
-            <select required>
+            <select aria-label="Emergency availability" required>
                 <option value="">Emergency Available?</option>
                 <option>Yes</option>
                 <option>No</option>
@@ -210,22 +210,22 @@
             <!-- LOCATION -->
             <h4>Location</h4>
 
-            <input type="text" placeholder="Province" pattern="[A-Za-z ]{3,30}" maxlength="30">
+            <input type="text" aria-label="Province" placeholder="Province" pattern="[A-Za-z ]{3,30}" maxlength="30">
 
-            <input type="text" placeholder="City" pattern="[A-Za-z ]{3,30}" maxlength="30">
+            <input type="text" aria-label="City" placeholder="City" pattern="[A-Za-z ]{3,30}" maxlength="30">
 
-            <input type="text" placeholder="Area" pattern="[A-Za-z ]{3,30}" maxlength="30">
+            <input type="text" aria-label="Area" placeholder="Area" pattern="[A-Za-z ]{3,30}" maxlength="30">
 
-            <textarea placeholder="Full Address" maxlength="150"></textarea>
+            <textarea aria-label="Full address" placeholder="Full Address" maxlength="150"></textarea>
 
             <!-- ACCOUNT -->
             <h4>Account</h4>
 
-            <input type="text" placeholder="Username" pattern="[A-Za-z0-9_]{4,20}" maxlength="20" required>
+            <input type="text" aria-label="Username" placeholder="Username" pattern="[A-Za-z0-9_]{4,20}" maxlength="20" required>
 
-            <input type="password" placeholder="Password" minlength="6" maxlength="20" required>
+            <input type="password" aria-label="Password" placeholder="Password" minlength="6" maxlength="20" required>
 
-            <input type="password" placeholder="Confirm Password" minlength="6" maxlength="20" required>
+            <input type="password" aria-label="Confirm password" placeholder="Confirm Password" minlength="6" maxlength="20" required>
 
             <button type="submit">Register as Hospital</button>
 
@@ -243,42 +243,42 @@
             <!-- BASIC -->
             <h4>Basic Info</h4>
 
-            <input type="text" placeholder="Full Name" pattern="[A-Za-z ]{3,30}" maxlength="30" required>
+            <input type="text" aria-label="Full name" placeholder="Full Name" pattern="[A-Za-z ]{3,30}" maxlength="30" required>
 
-            <input type="text" placeholder="Guardian Name" pattern="[A-Za-z ]{3,30}" maxlength="30" required>
+            <input type="text" aria-label="Guardian name" placeholder="Guardian Name" pattern="[A-Za-z ]{3,30}" maxlength="30" required>
 
-            <input type="text" placeholder="CNIC 12345-1234567-1" pattern="[0-9]{5}-[0-9]{7}-[0-9]{1}" maxlength="15"
+            <input type="text" aria-label="CNIC" placeholder="CNIC 12345-1234567-1" pattern="[0-9]{5}-[0-9]{7}-[0-9]{1}" maxlength="15"
                 required>
 
-            <input type="date" id="dob2" required>
+            <input type="date" id="dob2" aria-label="Date of birth" required>
 
-            <input type="number" id="age2" placeholder="Age" readonly>
+            <input type="number" id="age2" aria-label="Age" placeholder="Age" readonly>
 
-            <select required>
+            <select aria-label="Gender" required>
                 <option value="">Gender</option>
                 <option>Male</option>
                 <option>Female</option>
             </select>
 
-            <input type="email" placeholder="Email" required>
+            <input type="email" aria-label="Email" placeholder="Email" required>
 
-            <input type="tel" placeholder="03XXXXXXXXX" pattern="03[0-9]{9}" maxlength="11" required>
+            <input type="tel" aria-label="Phone number" placeholder="03XXXXXXXXX" pattern="03[0-9]{9}" maxlength="11" required>
 
-            <input type="tel" placeholder="Alternate Phone" pattern="03[0-9]{9}" maxlength="11">
+            <input type="tel" aria-label="Alternate phone" placeholder="Alternate Phone" pattern="03[0-9]{9}" maxlength="11">
 
             <!-- LOCATION -->
             <h4>Location</h4>
 
-            <input type="text" placeholder="City" pattern="[A-Za-z ]{3,30}" maxlength="30">
+            <input type="text" aria-label="City" placeholder="City" pattern="[A-Za-z ]{3,30}" maxlength="30">
 
-            <input type="text" placeholder="Area" pattern="[A-Za-z ]{3,30}" maxlength="30">
+            <input type="text" aria-label="Area" placeholder="Area" pattern="[A-Za-z ]{3,30}" maxlength="30">
 
-            <input type="text" placeholder="Address" maxlength="150">
+            <input type="text" aria-label="Address" placeholder="Address" maxlength="150">
 
             <!-- BLOOD -->
             <h4>Blood Requirement</h4>
 
-            <select required>
+            <select aria-label="Blood group" required>
                 <option value="">Blood Group</option>
                 <option>A+</option>
                 <option>A-</option>
@@ -290,11 +290,11 @@
                 <option>AB-</option>
             </select>
 
-            <input type="number" placeholder="Units (1-20)" min="1" max="20" required>
+            <input type="number" aria-label="Blood units" placeholder="Units (1-20)" min="1" max="20" required>
 
-            <input type="date" required>
+            <input type="date" aria-label="Required date" required>
 
-            <select required>
+            <select aria-label="Emergency level" required>
                 <option value="">Emergency Level</option>
                 <option>Normal</option>
                 <option>Urgent</option>
@@ -302,14 +302,14 @@
             </select>
 
             <!-- SIMPLE STATIC DROPDOWN (NO PHP) -->
-            <select required>
+            <select aria-label="Hospital" required>
                 <option value="">Select Hospital</option>
                 <option>City Hospital</option>
                 <option>General Hospital</option>
                 <option>Al-Shifa Hospital</option>
             </select>
 
-            <select>
+            <select aria-label="Doctor">
                 <option value="">Select Doctor</option>
                 <option>Dr Ahmed</option>
                 <option>Dr Ali</option>
@@ -318,16 +318,16 @@
             <!-- FILES -->
             <h4>Medical Upload</h4>
 
-            <input type="file" accept=".pdf,.jpg,.png">
+            <input type="file" aria-label="Medical upload" accept=".pdf,.jpg,.png">
 
             <!-- ACCOUNT -->
             <h4>Account</h4>
 
-            <input type="text" placeholder="Username" pattern="[A-Za-z0-9_]{4,20}" maxlength="20" required>
+            <input type="text" aria-label="Username" placeholder="Username" pattern="[A-Za-z0-9_]{4,20}" maxlength="20" required>
 
-            <input type="password" placeholder="Password" minlength="6" maxlength="20" required>
+            <input type="password" aria-label="Password" placeholder="Password" minlength="6" maxlength="20" required>
 
-            <input type="password" placeholder="Confirm Password" minlength="6" maxlength="20" required>
+            <input type="password" aria-label="Confirm password" placeholder="Confirm Password" minlength="6" maxlength="20" required>
 
             <button type="submit">Register as Recipient</button>
 
@@ -344,10 +344,10 @@
                 <div class="col-md-6">
                     <h5>Quick Links</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">About</a></li>
-                        <li><a href="#">Contact</a></li>
-                        <li><a href="#">Login</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="login.html">Login</a></li>
                     </ul>
                 </div>
 

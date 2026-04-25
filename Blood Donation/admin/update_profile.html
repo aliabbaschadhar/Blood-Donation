@@ -13,13 +13,14 @@
 </head>
 
 <body>
+
+
     <!--Topbar for admin dashboard-->
     <div class="header-top">
         <div class="container">
             <div class="col-det">
 
-
-                <!--LEFT SIDE -->
+                <!-- LEFT SIDE -->
                 <div class="left">
                     <ul class="ulleft">
                         <li>
@@ -49,58 +50,84 @@
             </div>
         </div>
     </div>
-    <!--slidebar and form-->
 
-    <section id="process" class="page-section" class="blood-care">
+
+    <section id="manage_hospital" class="page-section blood-care">
         <div class="container mt-4">
             <div class="row">
                 <!-- SIDEBAR (placeholder) -->
                 <div class="col-md-3">
-                    <iframe src="admin_sidebar.html" style="width:100%; height:100vh; border:none;"></iframe>
+                    <div id="admin-sidebar"></div>
                 </div>
-                <!--messege Form-->
-                <div id="add_messege" class="col-md-9 page"  style="display:none;">
 
-                    <div class="card custom-card mt-5">
 
-                        <div class="card-header bg-danger text-white text-center">
-                            <h5 class="mb-0">Send Message</h5>
+
+
+                <!--Manage Recepient-->
+                <div id="update_profile" class="col-md-9 col-sm-12 page" >
+
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+                        <!-- Gradient Header -->
+                        <div class="text-center text-white p-4"
+                            style="background: linear-gradient(135deg, #FF416C, #FF4B2B);">
+
+                            <div class="rounded-circle bg-white text-danger d-flex align-items-center justify-content-center mx-auto"
+                                style="width:40px; height:40px; font-size:32px; font-weight:bold;">
+                                H
+                            </div>
+
+                            <h4 class="mt-3 mb-1 fw-bold">Hareem Tahir</h4>
+                            <small class="text-white-50">hareem@gmail.com</small>
                         </div>
 
-                        <div class="card-body">
+                        <div class="card-body p-4">
 
-                            <form method="POST">
+                            <!-- Success Alert -->
+                            <div class="alert alert-success text-center rounded-3">
+                                Profile updated successfully!
+                            </div>
 
-                                <!-- Email Dropdown -->
+                            <form>
+
+                                <!-- Role -->
                                 <div class="mb-3">
-                                    <label class="fw-bold text-dark">Select User Email</label>
-                                    <select name="email" class="form-control form-control-sm">
-                                        <option value="">-- Select Email --</option>
-                                        <option value="user1@gmail.com">user1@gmail.com</option>
-                                        <option value="user2@gmail.com">user2@gmail.com</option>
-                                        <option value="user3@gmail.com">user3@gmail.com</option>
+                                    <label class="form-label fw-semibold">Role</label>
+                                    <select class="form-select form-select-lg rounded-3 border-0 shadow-sm">
+                                        <option selected>Admin</option>
+                                        <option>Donor</option>
+                                        <option>Hospital</option>
+                                        <option>Patient</option>
                                     </select>
                                 </div>
 
-                                <!-- Send All -->
-                                <div class="form-check mb-3">
-                                    <input class="form-check-input" type="checkbox" name="send_all" id="sendAll">
-                                    <label class="form-check-label fw-bold" for="sendAll">
-                                        Send to ALL Users
-                                    </label>
-                                </div>
-
-                                <!-- Message -->
+                                <!-- Username -->
                                 <div class="mb-3">
-                                    <label class="fw-bold text-dark">Message *</label>
-                                    <textarea name="message" class="form-control form-control-sm" rows="4" style="height: 150px;"
-                                        required></textarea>
+                                    <label class="form-label fw-semibold">Full Name</label>
+                                    <input type="text" class="form-control rounded-3 border-0 shadow-sm py-2 px-3"
+                                        value="Hareem Tahir" required>
                                 </div>
 
-                                <!-- Button -->
-                                <div class="text-center">
-                                    <button type="submit" class="btn btn-danger btn-sm px-4">
-                                        Send Message
+                                <!-- Email -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Email Address</label>
+                                    <input type="email" class="form-control rounded-3 border-0 shadow-sm py-2 px-3"
+                                        value="hareem@gmail.com" required>
+                                </div>
+
+                                <!-- Password -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Password</label>
+                                    <input type="password" class="form-control rounded-3 border-0 shadow-sm py-2 px-3"
+                                        value="********" >
+                                    <small class="text-muted">Password is secured and cannot be viewed.</small>
+                                </div>
+
+                                <!-- Update Button -->
+                                <div class="d-grid mt-4">
+                                    <button type="submit" class="btn rounded-3 py-2 fw-bold text-white"
+                                        style="background: linear-gradient(135deg, #FF416C, #FF4B2B); transition: 0.3s;">
+                                        Update Profile
                                     </button>
                                 </div>
 
@@ -115,7 +142,6 @@
             </div>
         </div>
     </section>
-
 
     <!--Html for footer-->
     <footer class="footer mt-5">
@@ -152,8 +178,7 @@
     <div class="sub-footer text-center">
         <p>Developed BY Four Team | All Rights Reserved</p>
     </div>
-    <script src="script.js"></script>
-
+<script src="script.js"></script>
 </body>
 
 </html>
