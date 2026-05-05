@@ -1,0 +1,157 @@
+/* ===== BODY ===== */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+}
+
+/* ===== TOP HEADER ===== */
+.header-top {
+    background: rgb(213, 48, 48);
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.col-det {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ulleft, .ulright {
+    list-style: none;
+    padding: 0px;
+    margin: 0;
+    display: flex;
+}
+
+.ulleft li, .ulright li {
+    margin-right: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.ulleft li a, .ulright li a {
+    text-decoration: none;
+    color: white;
+}
+
+/* ===== DASHBOARD CARDS ===== */
+.card-box {
+    margin-top: 50px;
+    padding: 25px;
+    border-radius: 15px;
+    background: #fff;
+    color: black;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    border-top: 4px solid #8e1b1b;
+}
+
+.card-box i {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #e74c3c;
+}
+
+.card-box h5 {
+    margin: 10px 0;
+}
+
+.card-box h2 {
+    font-weight: bold;
+}
+
+.card-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.15);
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    background: rgb(215, 48, 48);
+    border-radius: 10px;
+    padding: 20px 0;
+    margin-top: 50px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin: 5px 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    color: black;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover, .sidebar ul li.active a {
+    background: #8e1b1b;
+    color: white;
+    padding-left: 25px;
+}
+
+.sidebar ul li a i {
+    margin-right: 10px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: rgb(213, 48, 48);
+  color: white;
+  padding: 40px 0;
+}
+
+.footer h5 {
+  margin-bottom: 15px;
+  margin-left: 20px;
+}
+
+.footer p, .footer a {
+  margin-left: 20px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.sub-footer {
+  background: rgb(195, 26, 26);
+  color: white;
+  padding: 10px 0;
+  font-size: 15px;
+}
+
+/* Page content wrapper */
+.page {
+    background: white;
+    margin-top: 50px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.table thead {
+    background: rgb(213, 48, 48);
+    color: white;
+}
+
+.btn-primary {
+    background: rgb(213, 48, 48);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #8e1b1b;
+}

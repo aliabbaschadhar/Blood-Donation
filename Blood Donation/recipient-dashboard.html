@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipient Dashboard — Blood Donation</title>
+    <meta name="description" content="Recipient dashboard — search available blood donors by blood group and city, and make a request.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body data-page="recipient">
+    <!-- Shared navbar -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero Strip -->
+    <section class="dash-hero">
+        <div class="container">
+            <h1>🏥 Recipient Dashboard</h1>
+            <p>As a recipient, browse verified donors — filter by blood group or city and send a request.</p>
+            <div class="stat-strip">
+                <div class="stat-box"><div class="stat-num">248</div><div class="stat-label">Total Donors</div></div>
+                <div class="stat-box"><div class="stat-num">183</div><div class="stat-label">Available Now</div></div>
+                <div class="stat-box"><div class="stat-num">8</div><div class="stat-label">Blood Groups</div></div>
+                <div class="stat-box"><div class="stat-num">12</div><div class="stat-label">Cities Covered</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mt-4">
+        <!-- Controls -->
+        <div class="dash-controls">
+            <input type="text" id="recipSearch" placeholder="🔍  Search by name or city…">
+            <select id="bloodFilter">
+                <option value="">All Blood Groups</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+        </div>
+
+        <!-- Card Grid -->
+        <div class="dash-grid" id="recipGrid"></div>
+    </main>
+
+    <!-- Make Request Modal -->
+    <div class="modal-overlay" id="requestModal">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+            <h3>🩸 Make a Blood Request</h3>
+            <p style="font-size:.9rem;color:#666;margin-bottom:16px">Fill in your details and we will connect you with this donor.</p>
+            <input type="text" id="reqName"  placeholder="Your Full Name" required>
+            <input type="tel"  id="reqPhone" placeholder="Phone Number" required>
+            <input type="text" id="reqCity"  placeholder="Your City" required>
+            <textarea          id="reqMsg"   rows="3" placeholder="Additional message (optional)…"></textarea>
+            <button class="modal-submit" id="reqSubmit">Send Request</button>
+        </div>
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Contact</h5>
+                    <p><i class="fa-solid fa-location-dot"></i> Hafizabad, Pakistan</p>
+                    <p><i class="fa-solid fa-phone"></i> 03001234567</p>
+                    <p><i class="fa-solid fa-envelope"></i> info@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="sub-footer text-center">
+        <p>Developed BY Four Team | All Rights Reserved</p>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+    // Available donors — recipients browse to find a match
+    const donors = [
+        { name:"Ahmad Raza",      blood:"B+",  age:28, disease:"None", contact:"03011234567", city:"Hafizabad",  last:"10 Nov 2025" },
+        { name:"Sara Khan",       blood:"A+",  age:24, disease:"None", contact:"03021234567", city:"Lahore",     last:"05 Jan 2026" },
+        { name:"Usman Ali",       blood:"O+",  age:32, disease:"None", contact:"03031234567", city:"Gujranwala", last:"22 Feb 2026" },
+        { name:"Fatima Noor",     blood:"AB+", age:27, disease:"None", contact:"03041234567", city:"Faisalabad", last:"14 Mar 2026" },
+        { name:"Bilal Hassan",    blood:"A-",  age:35, disease:"None", contact:"03051234567", city:"Hafizabad",  last:"01 Apr 2026" },
+        { name:"Zainab Iqbal",    blood:"B-",  age:22, disease:"None", contact:"03061234567", city:"Lahore",     last:"19 Apr 2026" },
+        { name:"Hamid Malik",     blood:"O-",  age:41, disease:"None", contact:"03071234567", city:"Sialkot",    last:"02 May 2026" },
+        { name:"Ayesha Butt",     blood:"AB-", age:30, disease:"None", contact:"03081234567", city:"Gujrat",     last:"29 Apr 2026" },
+        { name:"Tariq Mehmood",   blood:"O+",  age:38, disease:"None", contact:"03091234567", city:"Hafizabad",  last:"10 May 2026" },
+        { name:"Mariam Sheikh",   blood:"A+",  age:26, disease:"None", contact:"03101234567", city:"Lahore",     last:"08 May 2026" },
+        { name:"Junaid Bashir",   blood:"B+",  age:29, disease:"None", contact:"03111234567", city:"Faisalabad", last:"20 Mar 2026" },
+        { name:"Nadia Hussain",   blood:"A-",  age:33, disease:"None", contact:"03121234567", city:"Gujranwala", last:"15 Apr 2026" },
+    ];
+
+    function render(list) {
+        const grid = document.getElementById('recipGrid');
+        if (!list.length) {
+            grid.innerHTML = '<div class="dash-empty">😔 No donors found matching your search.</div>';
+            return;
+        }
+        grid.innerHTML = list.map(d => `
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h4>${d.name}</h4>
+                    <span class="dash-badge">${d.blood}</span>
+                </div>
+                <div class="dash-card-body">
+                    <p><strong>Age:</strong> ${d.age} years</p>
+                    <p><strong>Disease:</strong> ${d.disease}</p>
+                    <p><strong>Contact:</strong> ${d.contact}</p>
+                    <p><strong>City:</strong> ${d.city}</p>
+                    <p><strong>Last Donation:</strong> ${d.last}</p>
+                </div>
+                <button class="request-btn open-request">Make Request</button>
+            </div>
+        `).join('');
+
+        document.querySelectorAll('.open-request').forEach(btn =>
+            btn.addEventListener('click', () => document.getElementById('requestModal').classList.add('modal-open'))
+        );
+    }
+
+    function applyFilters() {
+        const q = document.getElementById('recipSearch').value.toLowerCase();
+        const b = document.getElementById('bloodFilter').value;
+        render(donors.filter(d =>
+            (!q || (d.name + ' ' + d.city).toLowerCase().includes(q)) &&
+            (!b || d.blood === b)
+        ));
+    }
+
+    document.getElementById('recipSearch').addEventListener('input', applyFilters);
+    document.getElementById('bloodFilter').addEventListener('change', applyFilters);
+
+    document.getElementById('modalClose').addEventListener('click', () =>
+        document.getElementById('requestModal').classList.remove('modal-open'));
+    document.getElementById('requestModal').addEventListener('click', e => {
+        if (e.target === document.getElementById('requestModal'))
+            document.getElementById('requestModal').classList.remove('modal-open');
+    });
+    document.getElementById('reqSubmit').addEventListener('click', () => {
+        alert('✅ Request sent! We will connect you with the donor shortly.');
+        document.getElementById('requestModal').classList.remove('modal-open');
+    });
+
+    render(donors);
+    </script>
+</body>
+</html>

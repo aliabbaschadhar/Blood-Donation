@@ -373,6 +373,61 @@
     </div>
 
     <script src="script.js"></script>
+    <script>
+    // Show/hide forms based on role selection
+    document.getElementById('roleSelect').addEventListener('change', function() {
+        document.getElementById('donorForm').style.display    = 'none';
+        document.getElementById('hospitalForm').style.display = 'none';
+        document.getElementById('patientForm').style.display  = 'none';
+        if (this.value === 'donor')    document.getElementById('donorForm').style.display    = 'block';
+        if (this.value === 'hospital') document.getElementById('hospitalForm').style.display = 'block';
+        if (this.value === 'patient')  document.getElementById('patientForm').style.display  = 'block';
+    });
+
+    // Donor form submit
+    document.getElementById('donorForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const inputs = this.querySelectorAll('input, select, textarea');
+        localStorage.setItem('bdUser', JSON.stringify({
+            role:  'donor',
+            name:  inputs[0].value || 'Donor',
+            blood: this.querySelector('[aria-label="Blood group"]')?.value || '—',
+            city:  this.querySelector('[aria-label="City"]')?.value || '—',
+            phone: this.querySelector('[aria-label="Phone number"]')?.value || '—',
+            email: this.querySelector('[aria-label="Email"]')?.value || '—',
+            cnic:  this.querySelector('[aria-label="CNIC"]')?.value || '—',
+        }));
+        window.location.href = 'user/donor-dashboard.html';
+    });
+
+    // Hospital form submit
+    document.getElementById('hospitalForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        localStorage.setItem('bdUser', JSON.stringify({
+            role:  'hospital',
+            name:  this.querySelector('[aria-label="Hospital name"]')?.value || 'Hospital',
+            city:  this.querySelector('[aria-label="City"]')?.value || '—',
+            phone: this.querySelector('[aria-label="Phone number"]')?.value || '—',
+            email: this.querySelector('[aria-label="Email"]')?.value || '—',
+        }));
+        window.location.href = 'user/hospital-dashboard.html';
+    });
+
+    // Patient/Recipient form submit
+    document.getElementById('patientForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        localStorage.setItem('bdUser', JSON.stringify({
+            role:  'recipient',
+            name:  this.querySelector('[aria-label="Full name"]')?.value || 'Recipient',
+            blood: this.querySelector('[aria-label="Blood group"]')?.value || '—',
+            city:  this.querySelector('[aria-label="City"]')?.value || '—',
+            phone: this.querySelector('[aria-label="Phone number"]')?.value || '—',
+            email: this.querySelector('[aria-label="Email"]')?.value || '—',
+            cnic:  this.querySelector('[aria-label="CNIC"]')?.value || '—',
+        }));
+        window.location.href = 'user/recipient-dashboard.html';
+    });
+    </script>
 </body>
 
 </html>

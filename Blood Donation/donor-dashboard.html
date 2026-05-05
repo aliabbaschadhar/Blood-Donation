@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard — Blood Donation</title>
+    <meta name="description" content="Donor dashboard — browse patients in need of blood and offer your donation.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body data-page="donor">
+    <!-- Shared navbar -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero Strip -->
+    <section class="dash-hero">
+        <div class="container">
+            <h1>🩸 Donor Dashboard</h1>
+            <p>As a donor, browse patients who urgently need blood — offer your donation today.</p>
+            <div class="stat-strip">
+                <div class="stat-box"><div class="stat-num">142</div><div class="stat-label">Patients in Need</div></div>
+                <div class="stat-box"><div class="stat-num">38</div><div class="stat-label">Urgent Cases</div></div>
+                <div class="stat-box"><div class="stat-num">97</div><div class="stat-label">Fulfilled Requests</div></div>
+                <div class="stat-box"><div class="stat-num">1.2k</div><div class="stat-label">Units Saved</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mt-4">
+        <!-- Controls -->
+        <div class="dash-controls">
+            <input type="text" id="donorSearch" placeholder="🔍  Search by name or city…">
+            <select id="urgencyFilter">
+                <option value="">All Urgency Levels</option>
+                <option value="Urgent">🔴 Urgent</option>
+                <option value="Moderate">🟡 Moderate</option>
+                <option value="Normal">🟢 Normal</option>
+            </select>
+            <select id="bloodFilter">
+                <option value="">All Blood Groups</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+        </div>
+
+        <!-- Card Grid -->
+        <div class="dash-grid" id="donorGrid"></div>
+    </main>
+
+    <!-- Offer Donation Modal -->
+    <div class="modal-overlay" id="offerModal">
+        <div class="modal-box">
+            <button class="modal-close" id="offerClose" aria-label="Close">×</button>
+            <h3>❤️ Offer to Donate</h3>
+            <p style="font-size:.9rem;color:#666;margin-bottom:16px">Your details will be shared with the patient's family so they can contact you.</p>
+            <input type="text" id="dName"  placeholder="Your Full Name" required>
+            <input type="tel"  id="dPhone" placeholder="Phone Number" required>
+            <input type="text" id="dCity"  placeholder="Your City" required>
+            <textarea          id="dMsg"   rows="3" placeholder="Message (optional)…"></textarea>
+            <button class="modal-submit" id="dSubmit">Offer Donation</button>
+        </div>
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Contact</h5>
+                    <p><i class="fa-solid fa-location-dot"></i> Hafizabad, Pakistan</p>
+                    <p><i class="fa-solid fa-phone"></i> 03001234567</p>
+                    <p><i class="fa-solid fa-envelope"></i> info@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="sub-footer text-center">
+        <p>Developed BY Four Team | All Rights Reserved</p>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+    // Patients waiting for a donor
+    const patients = [
+        { name:"Ahmad Noor",     blood:"O+",  age:34, units:2, city:"Hafizabad",  urgency:"Urgent"   },
+        { name:"Maria Sultan",   blood:"A+",  age:28, units:3, city:"Lahore",     urgency:"Urgent"   },
+        { name:"Rao Qasim",      blood:"B+",  age:45, units:1, city:"Gujranwala", urgency:"Moderate" },
+        { name:"Hina Tariq",     blood:"AB-", age:19, units:4, city:"Faisalabad", urgency:"Urgent"   },
+        { name:"Salman Akhtar",  blood:"A-",  age:55, units:2, city:"Hafizabad",  urgency:"Normal"   },
+        { name:"Sana Mirza",     blood:"O-",  age:31, units:3, city:"Sialkot",    urgency:"Urgent"   },
+        { name:"Irfan Cheema",   blood:"B-",  age:39, units:1, city:"Lahore",     urgency:"Moderate" },
+        { name:"Rukhsana Bibi",  blood:"AB+", age:62, units:2, city:"Gujrat",     urgency:"Normal"   },
+        { name:"Amir Shahzad",   blood:"O+",  age:22, units:3, city:"Hafizabad",  urgency:"Moderate" },
+        { name:"Nusrat Jahan",   blood:"A+",  age:47, units:2, city:"Lahore",     urgency:"Urgent"   },
+        { name:"Zubair Gillani", blood:"B+",  age:36, units:1, city:"Gujranwala", urgency:"Normal"   },
+        { name:"Saima Naeem",    blood:"O-",  age:29, units:4, city:"Faisalabad", urgency:"Urgent"   },
+    ];
+
+    const urgencyColor = { Urgent:"#dc2626", Moderate:"#d97706", Normal:"#16a34a" };
+    const urgencyEmoji = { Urgent:"🔴", Moderate:"🟡", Normal:"🟢" };
+
+    function render(list) {
+        const grid = document.getElementById('donorGrid');
+        if (!list.length) {
+            grid.innerHTML = '<div class="dash-empty">😔 No patients match your filter.</div>';
+            return;
+        }
+        grid.innerHTML = list.map(r => `
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h4>${r.name}</h4>
+                    <span class="dash-badge">${r.blood}</span>
+                </div>
+                <div class="dash-card-body">
+                    <p><strong>Age:</strong> ${r.age} years</p>
+                    <p><strong>Units Needed:</strong> ${r.units}</p>
+                    <p><strong>City:</strong> ${r.city}</p>
+                    <p><strong>Emergency:</strong>
+                        <span style="color:${urgencyColor[r.urgency]};font-weight:700">
+                            ${urgencyEmoji[r.urgency]} ${r.urgency}
+                        </span>
+                    </p>
+                </div>
+                <button class="request-btn open-offer">Offer Donation</button>
+            </div>
+        `).join('');
+
+        document.querySelectorAll('.open-offer').forEach(btn =>
+            btn.addEventListener('click', () => document.getElementById('offerModal').classList.add('modal-open'))
+        );
+    }
+
+    function applyFilters() {
+        const q  = document.getElementById('donorSearch').value.toLowerCase();
+        const ur = document.getElementById('urgencyFilter').value;
+        const bl = document.getElementById('bloodFilter').value;
+        render(patients.filter(r =>
+            (!q  || (r.name + ' ' + r.city).toLowerCase().includes(q)) &&
+            (!ur || r.urgency === ur) &&
+            (!bl || r.blood === bl)
+        ));
+    }
+
+    document.getElementById('donorSearch').addEventListener('input', applyFilters);
+    document.getElementById('urgencyFilter').addEventListener('change', applyFilters);
+    document.getElementById('bloodFilter').addEventListener('change', applyFilters);
+
+    document.getElementById('offerClose').addEventListener('click', () =>
+        document.getElementById('offerModal').classList.remove('modal-open'));
+    document.getElementById('offerModal').addEventListener('click', e => {
+        if (e.target === document.getElementById('offerModal'))
+            document.getElementById('offerModal').classList.remove('modal-open');
+    });
+    document.getElementById('dSubmit').addEventListener('click', () => {
+        alert('✅ Thank you! Your offer has been recorded. We will be in touch.');
+        document.getElementById('offerModal').classList.remove('modal-open');
+    });
+
+    render(patients);
+    </script>
+</body>
+</html>

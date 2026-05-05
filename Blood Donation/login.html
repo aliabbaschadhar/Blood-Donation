@@ -119,9 +119,28 @@
         </div>
     </footer>
     <!--html for subfooter-->
-    <div class="sub-footer text-center">
-        <p>Developed BY Four Team | All Rights Reserved</p>
-    </div>
+    <script>
+    document.querySelector('.right form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email    = this.querySelector('[type="email"]').value.trim();
+        const password = this.querySelector('[type="password"]').value.trim();
+
+        // Admin shortcut
+        if (email === 'admin@blood.com' && password === 'admin123') {
+            window.location.href = 'admin/dashboard.html';
+            return;
+        }
+
+        // Role-based redirect from localStorage (set at registration)
+        const user = JSON.parse(localStorage.getItem('bdUser') || '{}');
+        if (user.role === 'donor')     { window.location.href = 'user/donor-dashboard.html';     return; }
+        if (user.role === 'recipient') { window.location.href = 'user/recipient-dashboard.html'; return; }
+        if (user.role === 'hospital')  { window.location.href = 'user/hospital-dashboard.html';  return; }
+
+        alert('❌ No account found. Please register first.');
+    });
+    </script>
 </body>
+
 
 </html>

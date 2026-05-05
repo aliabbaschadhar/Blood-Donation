@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard — Blood Donation</title>
+    <meta name="description" content="Explore partner hospitals with blood banks and emergency services across Pakistan.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body data-page="hospital">
+    <!-- Shared navbar -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero Strip -->
+    <section class="dash-hero" style="background:linear-gradient(135deg,#1e3a5f 0%,#0f172a 100%)">
+        <div class="container">
+            <h1>🏨 Hospital Dashboard</h1>
+            <p>Partner hospitals providing blood banking and emergency care across Pakistan.</p>
+            <div class="stat-strip">
+                <div class="stat-box"><div class="stat-num">47</div><div class="stat-label">Partner Hospitals</div></div>
+                <div class="stat-box"><div class="stat-num">31</div><div class="stat-label">Blood Banks</div></div>
+                <div class="stat-box"><div class="stat-num">24</div><div class="stat-label">24/7 Emergency</div></div>
+                <div class="stat-box"><div class="stat-num">9</div><div class="stat-label">Cities</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mt-4">
+        <!-- Controls -->
+        <div class="dash-controls">
+            <input type="text" id="hospSearch" placeholder="🔍  Search by hospital name…">
+            <select id="cityFilter">
+                <option value="">All Cities</option>
+                <option value="Hafizabad">Hafizabad</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Gujranwala">Gujranwala</option>
+                <option value="Faisalabad">Faisalabad</option>
+                <option value="Sialkot">Sialkot</option>
+                <option value="Gujrat">Gujrat</option>
+            </select>
+            <select id="serviceFilter">
+                <option value="">All Services</option>
+                <option value="Blood Bank">Blood Bank</option>
+                <option value="Emergency">Emergency</option>
+                <option value="ICU">ICU</option>
+                <option value="Lab">Lab</option>
+            </select>
+        </div>
+
+        <!-- Card Grid -->
+        <div class="dash-grid" id="hospGrid"></div>
+    </main>
+
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Contact</h5>
+                    <p><i class="fa-solid fa-location-dot"></i> Hafizabad, Pakistan</p>
+                    <p><i class="fa-solid fa-phone"></i> 03001234567</p>
+                    <p><i class="fa-solid fa-envelope"></i> info@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="sub-footer text-center">
+        <p>Developed BY Four Team | All Rights Reserved</p>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+    const hospitals = [
+        { name:"General Hospital",      initials:"GH", city:"Hafizabad",  phone:"04235678901", mobile:"03011223344", services:["Blood Bank","Emergency","Lab"]          },
+        { name:"DHQ Hospital",          initials:"DH", city:"Hafizabad",  phone:"04235670001", mobile:"03011223345", services:["Blood Bank","Emergency","ICU"]          },
+        { name:"Services Hospital",     initials:"SH", city:"Lahore",     phone:"04237356001", mobile:"03211234567", services:["Blood Bank","Emergency","ICU","Lab"]     },
+        { name:"Jinnah Hospital",       initials:"JH", city:"Lahore",     phone:"04299207555", mobile:"03221234567", services:["Blood Bank","Emergency","Lab"]          },
+        { name:"CMH Gujranwala",        initials:"CG", city:"Gujranwala", phone:"05522200001", mobile:"03321234567", services:["Blood Bank","ICU"]                      },
+        { name:"District Hospital",     initials:"DG", city:"Gujranwala", phone:"05522200002", mobile:"03331234567", services:["Blood Bank","Emergency"]               },
+        { name:"Allied Hospital",       initials:"AH", city:"Faisalabad", phone:"04119220111", mobile:"03411234567", services:["Blood Bank","Emergency","ICU","Lab"]     },
+        { name:"Madina Teaching Hosp.", initials:"MT", city:"Faisalabad", phone:"04119220222", mobile:"03421234567", services:["Blood Bank","Lab"]                      },
+        { name:"Sialkot Civil Hosp.",   initials:"SC", city:"Sialkot",    phone:"05212600001", mobile:"03511234567", services:["Blood Bank","Emergency"]               },
+        { name:"Gujrat General Hosp.",  initials:"GG", city:"Gujrat",     phone:"05332700001", mobile:"03611234567", services:["Blood Bank","Emergency","ICU"]          },
+        { name:"Model Town Clinic",     initials:"MC", city:"Hafizabad",  phone:"04235670011", mobile:"03711223344", services:["Lab","Blood Bank"]                      },
+        { name:"National Hospital",     initials:"NH", city:"Lahore",     phone:"04235671234", mobile:"03821234567", services:["Blood Bank","Emergency","ICU","Lab"]     },
+    ];
+
+    function renderHospitals(list) {
+        const grid = document.getElementById('hospGrid');
+        if (!list.length) {
+            grid.innerHTML = '<div class="dash-empty">🏥 No hospitals match your filter.</div>';
+            return;
+        }
+        grid.innerHTML = list.map(h => `
+            <div class="hosp-card">
+                <div class="hosp-card-top">
+                    <div class="hosp-avatar">${h.initials}</div>
+                    <h4>${h.name}</h4>
+                    <p class="type">Hospital &mdash; ${h.city}</p>
+                </div>
+                <div class="hosp-card-body">
+                    <div class="hosp-tags">
+                        ${h.services.map(s => `<span class="tag ${s.toLowerCase().replace(' ','-').replace('blood bank','blood')}">${s}</span>`).join('')}
+                    </div>
+                    <div class="hosp-info">
+                        <p>📍 ${h.city}</p>
+                        <p>📞 ${h.mobile}</p>
+                        <p>☎️ ${h.phone}</p>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function applyFilters() {
+        const q = document.getElementById('hospSearch').value.toLowerCase();
+        const c = document.getElementById('cityFilter').value;
+        const s = document.getElementById('serviceFilter').value;
+        renderHospitals(hospitals.filter(h =>
+            (!q || h.name.toLowerCase().includes(q)) &&
+            (!c || h.city === c) &&
+            (!s || h.services.includes(s))
+        ));
+    }
+
+    document.getElementById('hospSearch').addEventListener('input', applyFilters);
+    document.getElementById('cityFilter').addEventListener('change', applyFilters);
+    document.getElementById('serviceFilter').addEventListener('change', applyFilters);
+
+    renderHospitals(hospitals);
+    </script>
+</body>
+</html>
